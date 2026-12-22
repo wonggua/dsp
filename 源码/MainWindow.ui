@@ -1,0 +1,1524 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1348</width>
+    <height>912</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>UI</string>
+  </property>
+  <property name="styleSheet">
+   <string>QWidget {
+    color: #242424;
+    font-size: 16px; font-weight: bold;
+    selection-background-color: #d7d7d7;
+    selection-color: #111111;
+}
+QWidget#centralwidget { background: transparent; }
+QWidget#parameterRail {
+    min-width: 294px; max-width: 294px;
+    background: transparent;
+    border-radius: 24px;
+}
+QDialog { background: #ffffff; }
+QWidget#decisionStrip {
+    margin: 0 10px; border-radius: 20px;
+    background: transparent;
+}
+QLabel[objectName$="Caption"] { color: #42464a; }
+QLabel[objectName$="Value"] { font-size: 19px; padding-right: 6px; }
+QLabel#rxBits { font-size: 18px; }
+QLabel#errorsValue[wrong="true"] { color: #000000; text-decoration: underline; }
+QLabel#extTitle, QLabel#resultsGroupTitle { font-size: 18px; font-weight: bold; }
+
+QLineEdit, QComboBox, QAbstractSpinBox, QComboBox QAbstractItemView {
+    font-weight: normal;
+}
+QLineEdit#studentId, QLineEdit#extSource {
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,19);
+    border-radius: 10px; min-height: 28px; padding: 1px 8px;
+}
+QLineEdit#studentId:focus, QLineEdit#extSource:focus { border-color: #777777; }
+QWidget:disabled { color: #888888; }
+QComboBox QAbstractItemView {
+    background: transparent; border: none; outline: none;
+}
+QMenu, QToolTip {
+    background: #ffffff; border: 1px solid #d3d3d3;
+    selection-background-color: #dfdfdf; selection-color: #111111;
+}
+QToolTip { padding: 4px 7px; }
+QMenu { padding: 4px; }
+QMenu::item { padding: 6px 14px; border-radius: 6px; }
+QMenu::item:selected { background: #dfdfdf; }
+QPushButton {
+    background: #ffffff;
+    border: 1px solid #e2e2e2; border-radius: 14px;
+    padding: 0 14px; min-height: 30px;
+}
+QPushButton:hover, QPushButton:focus { border-color: #ababab; background: #eaeaea; }
+QPushButton:pressed { background: #dedede; }
+QPushButton:disabled { background: #f4f4f4; border-color: #eeeeee; }
+QDialogButtonBox QPushButton:default { background: #303030; border-color: #222222; color: #ffffff; }
+QDialogButtonBox QPushButton:default:hover { background: #404040; }
+QDialogButtonBox QPushButton:default:pressed { background: #151515; }
+QWidget#toolbar QPushButton, QPushButton#inspectBits, QPushButton#exportResults {
+    padding: 0 12px; min-height: 36px; border-radius: 19px;
+}
+QListWidget { background: transparent; border: none; outline: none; }
+QListWidget::item { height: 31px; padding-left: 11px; border-radius: 11px; }
+QListWidget#extKind::item { height: 48px; border-radius: 24px; padding-left: 17px; }
+QListWidget#extKind::item:selected { padding-left: 16px; }
+QListWidget::item:hover { background: rgba(0,0,0,8); }
+QListWidget::item:selected {
+    background: #ffffff;
+    border: 1px solid rgba(0,0,0,24); padding-left: 10px; color: #111111;
+}
+QTableWidget {
+    background: transparent; alternate-background-color: rgba(37,56,72,10); gridline-color: #ebebeb;
+    border: none;
+}
+QTableWidget#tapTable { alternate-background-color: rgba(255,255,255,30); border-radius: 10px; }
+QTableWidget::item { padding: 0 6px; }
+QTableWidget::item:selected { color: #111111; background: #dcdcdc; }
+QHeaderView, QHeaderView::section, QTableCornerButton::section {
+    background: transparent;
+    color: #383838; border: none;
+}
+QHeaderView::section { padding: 4px 3px; }
+QTableWidget#extTable::item { padding: 0 3px; }
+QTableWidget#extTable QHeaderView::section { padding: 4px 1px; }
+QScrollBar:vertical { width: 11px; background: transparent; margin: 0; }
+QScrollBar::handle:vertical { background: rgba(0,0,0,54); min-height: 24px; margin: 2px; border-radius: 3px; }
+QScrollBar::handle:vertical:hover { background: #999999; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }</string>
+  </property>
+  <widget class="GlassCanvas" name="centralwidget">
+   <layout class="QHBoxLayout" name="bodyLayout" stretch="0,1">
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>11</number>
+    </property>
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <item>
+     <layout class="QVBoxLayout" name="sideInset">
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>11</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>11</number>
+      </property>
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QWidget" name="parameterRail" native="true">
+        <layout class="QVBoxLayout" name="railLayout" stretch="0,0,1">
+         <property name="leftMargin">
+          <number>17</number>
+         </property>
+         <property name="topMargin">
+          <number>17</number>
+         </property>
+         <property name="rightMargin">
+          <number>17</number>
+         </property>
+         <property name="bottomMargin">
+          <number>16</number>
+         </property>
+         <property name="spacing">
+          <number>8</number>
+         </property>
+         <item>
+          <widget class="QListWidget" name="extKind">
+           <property name="accessibleName">
+            <string>实验项目</string>
+           </property>
+           <item>
+            <property name="text">
+             <string>量化码型比较</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>霍夫曼编码</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>信道纠错</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>DPSK 差分解调</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>16-QAM 星座图</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>眼图与抽样判决</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item>
+          <layout class="QGridLayout" name="commonGrid" columnstretch="0,1">
+           <property name="horizontalSpacing">
+            <number>8</number>
+           </property>
+           <property name="verticalSpacing">
+            <number>7</number>
+           </property>
+           <item row="0" column="0">
+            <widget class="QLabel" name="studentIdLabel">
+             <property name="text">
+              <string>学号后四位</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="studentId">
+             <property name="inputMask">
+              <string>0000</string>
+             </property>
+             <property name="text">
+              <string>0316</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="modulationLabel">
+             <property name="text">
+              <string>调制方式</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QComboBox" name="modulation">
+             <property name="currentIndex">
+              <number>2</number>
+             </property>
+             <item>
+              <property name="text">
+               <string>ASK  移幅键控</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>FSK  移频键控</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>PSK  移相键控</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="firMethodLabel">
+             <property name="text">
+              <string>FIR 方法</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QComboBox" name="firMethod">
+             <item>
+              <property name="text">
+               <string>窗函数法</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>频率采样法</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="firOrderLabel">
+             <property name="text">
+              <string>滤波器阶数</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QComboBox" name="firOrder">
+             <property name="currentIndex">
+              <number>3</number>
+             </property>
+             <item>
+              <property name="text">
+               <string>32</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>33</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>63</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>64</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>127</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>128</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QStackedWidget" name="controlPages">
+           <widget class="QWidget" name="settingsPage0">
+            <layout class="QVBoxLayout" name="settingsLayout0" stretch="0,1">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <layout class="QGridLayout" name="settingsGrid0" columnstretch="0,1">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <property name="spacing">
+                <number>7</number>
+               </property>
+               <item row="0" column="0">
+                <widget class="QLabel" name="snrDbLabel">
+                 <property name="text">
+                  <string>信噪比 (dB)</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QDoubleSpinBox" name="snrDb">
+                 <property name="minimum">
+                  <double>-30</double>
+                 </property>
+                 <property name="maximum">
+                  <double>80</double>
+                 </property>
+                 <property name="value">
+                  <double>12</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QCheckBox" name="cleanChannel">
+                 <property name="text">
+                  <string>无噪声信道</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QListWidget" name="testPoint">
+               <property name="accessibleName">
+                <string>观测点</string>
+               </property>
+               <item>
+                <property name="text">
+                 <string>基带输入</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>发送低通输出</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>调制输出</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>信道噪声</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>含噪信道输出</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>接收带通输出</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>相干解调输出</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>接收低通输出</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>抽样判决</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="settingsPage1">
+            <layout class="QVBoxLayout" name="settingsLayout1" stretch="0,0,1">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <layout class="QGridLayout" name="settingsGrid1" columnstretch="0,1">
+               <property name="horizontalSpacing">
+                <number>8</number>
+               </property>
+               <property name="verticalSpacing">
+                <number>7</number>
+               </property>
+               <item row="0" column="0">
+                <widget class="QLabel" name="filterTypeLabel">
+                 <property name="text">
+                  <string>类型</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QComboBox" name="filterType">
+                 <item>
+                  <property name="text">
+                   <string>低通 (LPF)</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>带通 (BPF)</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="windowTypeLabel">
+                 <property name="text">
+                  <string>窗函数</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QComboBox" name="windowType">
+                 <property name="currentIndex">
+                  <number>2</number>
+                 </property>
+                 <item>
+                  <property name="text">
+                   <string>矩形窗</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>汉宁窗</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>海明窗</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>布莱克曼窗</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="overlayMethod">
+               <property name="text">
+                <string>叠加另一种 FIR 方法</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTableWidget" name="tapTable" />
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="settingsPage2">
+            <layout class="QVBoxLayout" name="settingsLayout2">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <layout class="QGridLayout" name="settingsGrid2" columnstretch="0,1">
+               <property name="horizontalSpacing">
+                <number>8</number>
+               </property>
+               <property name="verticalSpacing">
+                <number>7</number>
+               </property>
+               <item row="0" column="0">
+                <widget class="QLabel" name="comparisonModeLabel">
+                 <property name="text">
+                  <string>对比方式</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QComboBox" name="comparisonMode">
+                 <property name="currentIndex">
+                  <number>2</number>
+                 </property>
+                 <item>
+                  <property name="text">
+                   <string>三种调制方式</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>两种 FIR 方法</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>全部六种组合</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QLabel" name="bitCountLabel">
+                 <property name="text">
+                  <string>每点比特数</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <widget class="QSpinBox" name="bitCount">
+                 <property name="minimum">
+                  <number>100</number>
+                 </property>
+                 <property name="maximum">
+                  <number>10000000</number>
+                 </property>
+                 <property name="value">
+                  <number>10000</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="ebn0StartLabel">
+                 <property name="text">
+                  <string>起始 (dB)</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QSpinBox" name="ebn0Start">
+                 <property name="minimum">
+                  <number>-30</number>
+                 </property>
+                 <property name="maximum">
+                  <number>80</number>
+                 </property>
+                 <property name="value">
+                  <number>0</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLabel" name="ebn0EndLabel">
+                 <property name="text">
+                  <string>终止 (dB)</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QSpinBox" name="ebn0End">
+                 <property name="minimum">
+                  <number>-30</number>
+                 </property>
+                 <property name="maximum">
+                  <number>80</number>
+                 </property>
+                 <property name="value">
+                  <number>12</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="0">
+                <widget class="QLabel" name="ebn0StepLabel">
+                 <property name="text">
+                  <string>步长 (dB)</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="1">
+                <widget class="QSpinBox" name="ebn0Step">
+                 <property name="minimum">
+                  <number>1</number>
+                 </property>
+                 <property name="maximum">
+                  <number>30</number>
+                 </property>
+                 <property name="value">
+                  <number>2</number>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <spacer name="scanStretch">
+               <property name="orientation">
+                <enum>Qt::Vertical</enum>
+               </property>
+               <property name="sizeType">
+                <enum>QSizePolicy::Expanding</enum>
+               </property>
+               <property name="sizeHint">
+                <size>
+                 <width>0</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="extControls">
+            <layout class="QVBoxLayout" name="extControlsLayout">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <layout class="QGridLayout" name="extGrid" columnstretch="0,1">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <property name="spacing">
+                <number>5</number>
+               </property>
+               <item row="0" column="0" colspan="2">
+                <widget class="QLabel" name="extSourceLabel">
+                 <property name="text">
+                  <string>数字信源</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0" colspan="2">
+                <widget class="QLineEdit" name="extSource">
+                 <property name="text">
+                  <string>031600000000111233</string>
+                 </property>
+                 <property name="maxLength">
+                  <number>128</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="0">
+                <widget class="QLabel" name="extNoiseLabel">
+                 <property name="text">
+                  <string>信噪参数（dB）</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QDoubleSpinBox" name="extDb">
+                 <property name="minimum">
+                  <double>-20</double>
+                 </property>
+                 <property name="maximum">
+                  <double>80</double>
+                 </property>
+                 <property name="value">
+                  <double>6</double>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="0">
+                <widget class="QLabel" name="extSeedLabel">
+                 <property name="text">
+                  <string>随机种子</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QSpinBox" name="extSeed">
+                 <property name="maximum">
+                  <number>999999</number>
+                 </property>
+                 <property name="value">
+                  <number>731</number>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="0">
+                <widget class="QLabel" name="extDelayLabel">
+                 <property name="text">
+                  <string>最大时延</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="4" column="1">
+                <widget class="QSpinBox" name="extDelay">
+                 <property name="maximum">
+                  <number>8</number>
+                 </property>
+                 <property name="value">
+                  <number>2</number>
+                 </property>
+                 <property name="suffix">
+                  <string> 码元</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <spacer name="extSpace">
+               <property name="orientation">
+                <enum>Qt::Vertical</enum>
+               </property>
+               <property name="sizeType">
+                <enum>QSizePolicy::Expanding</enum>
+               </property>
+               <property name="sizeHint">
+                <size>
+                 <width>0</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <layout class="QVBoxLayout" name="mainLayout" stretch="0,1">
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QWidget" name="toolbar">
+        <layout class="QHBoxLayout" name="toolbarLayout">
+         <property name="leftMargin">
+          <number>15</number>
+         </property>
+         <property name="topMargin">
+          <number>6</number>
+         </property>
+         <property name="rightMargin">
+          <number>15</number>
+         </property>
+         <property name="bottomMargin">
+          <number>3</number>
+         </property>
+         <property name="spacing">
+          <number>3</number>
+         </property>
+         <item>
+          <widget class="GlassTabs" name="pageSelector" />
+         </item>
+         <item>
+          <spacer name="toolbarSpace">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeType">
+            <enum>QSizePolicy::Expanding</enum>
+           </property>
+           <property name="sizeHint">
+            <size>
+             <width>0</width>
+             <height>0</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="GlassButton" name="samplingSettings">
+           <property name="text">
+            <string>采样与带宽</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="GlassButton" name="runLink">
+           <property name="text">
+            <string>运行仿真</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="GlassButton" name="designFilter">
+           <property name="text">
+            <string>计算响应</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="GlassButton" name="runSweep">
+           <property name="text">
+            <string>开始对比</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="GlassButton" name="extRun">
+           <property name="text">
+            <string>运行实验</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QStackedWidget" name="resultPages">
+        <widget class="QWidget" name="linkPage">
+         <layout class="QVBoxLayout" name="linkPageLayout" stretch="0,1">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <property name="spacing">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QWidget" name="decisionStrip">
+            <layout class="QHBoxLayout" name="decisionRow">
+             <property name="leftMargin">
+              <number>20</number>
+             </property>
+             <property name="topMargin">
+              <number>1</number>
+             </property>
+             <property name="rightMargin">
+              <number>16</number>
+             </property>
+             <property name="bottomMargin">
+              <number>3</number>
+             </property>
+             <property name="spacing">
+              <number>9</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="txCaption">
+               <property name="text">
+                <string>发送学号</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="txValue">
+               <property name="text">
+                <string>—</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="rxCaption">
+               <property name="text">
+                <string>接收学号</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="rxValue">
+               <property name="text">
+                <string>—</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="errorsCaption">
+               <property name="text">
+                <string>错误位数</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="errorsValue">
+               <property name="text">
+                <string>—</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="bitsCaption">
+               <property name="text">
+                <string>接收码</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="rxBits">
+               <property name="toolTip">
+                <string>接收码（每四位一组）</string>
+               </property>
+               <property name="textFormat">
+                <enum>Qt::RichText</enum>
+               </property>
+               <property name="textInteractionFlags">
+                <set>Qt::TextSelectableByMouse</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="readoutSpace">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeType">
+                <enum>QSizePolicy::Expanding</enum>
+               </property>
+               <property name="sizeHint">
+                <size>
+                 <width>0</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="GlassButton" name="inspectBits">
+               <property name="text">
+                <string>逐位判决</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="linkPageLayoutPlots" stretch="1,1">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <item>
+             <layout class="QVBoxLayout" name="timePlotGroupLayout" stretch="0,1">
+              <property name="bottomMargin">
+               <number>9</number>
+              </property>
+              <property name="rightMargin">
+               <number>20</number>
+              </property>
+              <property name="topMargin">
+               <number>10</number>
+              </property>
+              <property name="leftMargin">
+               <number>20</number>
+              </property>
+              <property name="spacing">
+               <number>5</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="timePlotGroupTitle">
+                <property name="text">
+                 <string>时域波形</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QWidget" name="timePlot" native="true">
+                <property name="minimumSize">
+                 <size>
+                  <width>120</width>
+                  <height>90</height>
+                 </size>
+                </property>
+                <layout class="QVBoxLayout" name="timePlotEmptyLayout">
+                 <item>
+                  <widget class="QLabel" name="timePlotEmpty">
+                   <property name="styleSheet">
+                    <string>border: none; background: transparent;</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                   </property>
+                   <property name="text">
+                    <string>等待运行仿真</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="spectrumPlotGroupLayout" stretch="0,1">
+              <property name="bottomMargin">
+               <number>9</number>
+              </property>
+              <property name="rightMargin">
+               <number>20</number>
+              </property>
+              <property name="topMargin">
+               <number>10</number>
+              </property>
+              <property name="leftMargin">
+               <number>20</number>
+              </property>
+              <property name="spacing">
+               <number>5</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="spectrumPlotGroupTitle">
+                <property name="text">
+                 <string>幅度谱</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QWidget" name="spectrumPlot" native="true">
+                <property name="minimumSize">
+                 <size>
+                  <width>120</width>
+                  <height>90</height>
+                 </size>
+                </property>
+                <layout class="QVBoxLayout" name="spectrumPlotEmptyLayout">
+                 <item>
+                  <widget class="QLabel" name="spectrumPlotEmpty">
+                   <property name="styleSheet">
+                    <string>border: none; background: transparent;</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                   </property>
+                   <property name="text">
+                    <string>等待运行仿真</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="firPage">
+         <layout class="QVBoxLayout" name="firPageLayout" stretch="1">
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="spacing">
+           <number>1</number>
+          </property>
+          <item>
+           <layout class="QVBoxLayout" name="firPageLayoutPlots" stretch="1,1">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <item>
+             <layout class="QVBoxLayout" name="responsePlotGroupLayout" stretch="0,1">
+              <property name="bottomMargin">
+               <number>9</number>
+              </property>
+              <property name="rightMargin">
+               <number>20</number>
+              </property>
+              <property name="topMargin">
+               <number>10</number>
+              </property>
+              <property name="leftMargin">
+               <number>20</number>
+              </property>
+              <property name="spacing">
+               <number>5</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="responsePlotGroupTitle">
+                <property name="text">
+                 <string>幅频响应</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QWidget" name="responsePlot" native="true">
+                <property name="minimumSize">
+                 <size>
+                  <width>120</width>
+                  <height>90</height>
+                 </size>
+                </property>
+                <layout class="QVBoxLayout" name="responsePlotEmptyLayout">
+                 <item>
+                  <widget class="QLabel" name="responsePlotEmpty">
+                   <property name="styleSheet">
+                    <string>border: none; background: transparent;</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                   </property>
+                   <property name="text">
+                    <string>等待计算滤波器响应</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="impulsePlotGroupLayout" stretch="0,1">
+              <property name="bottomMargin">
+               <number>9</number>
+              </property>
+              <property name="rightMargin">
+               <number>20</number>
+              </property>
+              <property name="topMargin">
+               <number>10</number>
+              </property>
+              <property name="leftMargin">
+               <number>20</number>
+              </property>
+              <property name="spacing">
+               <number>5</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="impulsePlotGroupTitle">
+                <property name="text">
+                 <string>单位冲激响应</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QWidget" name="impulsePlot" native="true">
+                <property name="minimumSize">
+                 <size>
+                  <width>120</width>
+                  <height>90</height>
+                 </size>
+                </property>
+                <layout class="QVBoxLayout" name="impulsePlotEmptyLayout">
+                 <item>
+                  <widget class="QLabel" name="impulsePlotEmpty">
+                   <property name="styleSheet">
+                    <string>border: none; background: transparent;</string>
+                   </property>
+                   <property name="alignment">
+                    <set>Qt::AlignCenter</set>
+                   </property>
+                   <property name="text">
+                    <string>等待计算滤波器响应</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="performancePage">
+         <layout class="QVBoxLayout" name="performancePageLayout" stretch="3,2">
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="spacing">
+           <number>1</number>
+          </property>
+          <item>
+           <layout class="QVBoxLayout" name="berPlotGroupLayout" stretch="0,1">
+            <property name="bottomMargin">
+             <number>9</number>
+            </property>
+            <property name="rightMargin">
+             <number>20</number>
+            </property>
+            <property name="topMargin">
+             <number>10</number>
+            </property>
+            <property name="leftMargin">
+             <number>20</number>
+            </property>
+            <property name="spacing">
+             <number>5</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="berPlotGroupTitle">
+              <property name="text">
+               <string>误码率曲线</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QWidget" name="berPlot" native="true">
+              <property name="minimumSize">
+               <size>
+                <width>120</width>
+                <height>90</height>
+               </size>
+              </property>
+              <layout class="QVBoxLayout" name="berPlotEmptyLayout">
+               <item>
+                <widget class="QLabel" name="berPlotEmpty">
+                 <property name="styleSheet">
+                  <string>border: none; background: transparent;</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                 <property name="text">
+                  <string>等待性能对比</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="resultsGroupLayout" stretch="0,1">
+            <property name="bottomMargin">
+             <number>14</number>
+            </property>
+            <property name="rightMargin">
+             <number>20</number>
+            </property>
+            <property name="topMargin">
+             <number>1</number>
+            </property>
+            <property name="leftMargin">
+             <number>20</number>
+            </property>
+            <property name="spacing">
+             <number>2</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="resultHeading">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <property name="spacing">
+               <number>10</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="resultsGroupTitle">
+                <property name="text">
+                 <string>统计结果</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="resultSpace">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeType">
+                 <enum>QSizePolicy::Expanding</enum>
+                </property>
+                <property name="sizeHint">
+                 <size>
+                  <width>0</width>
+                  <height>0</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+                 <widget class="GlassButton" name="exportResults">
+                <property name="text">
+                 <string>导出 CSV</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QTableWidget" name="resultsTable">
+              <property name="showGrid">
+               <bool>false</bool>
+              </property>
+              <attribute name="horizontalHeaderStretchLastSection">
+               <bool>true</bool>
+              </attribute>
+              <column>
+               <property name="text">
+                <string>调制方式</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>FIR 方法</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Eb/N₀（dB）</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>测试比特数</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>错误位数</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>误码率</string>
+               </property>
+              </column>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="extResults">
+         <layout class="QVBoxLayout" name="extResultsLayout" stretch="0,3,2">
+          <property name="leftMargin">
+           <number>20</number>
+          </property>
+          <property name="rightMargin">
+           <number>20</number>
+          </property>
+          <property name="topMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>14</number>
+          </property>
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="extTitle">
+            <property name="text">
+             <string>实验结果</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="extPlot">
+            <layout class="QVBoxLayout" name="extCanvasLayout" />
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="extTable" />
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>GlassCanvas</class>
+   <extends>QWidget</extends>
+   <header>Glass.h</header>
+   <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>GlassTabs</class>
+   <extends>QTabBar</extends>
+   <header>Glass.h</header>
+  </customwidget>
+  <customwidget>
+   <class>GlassButton</class>
+   <extends>QPushButton</extends>
+   <header>Glass.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources />
+ <connections>
+  <connection>
+   <sender>pageSelector</sender>
+   <signal>currentChanged(int)</signal>
+   <receiver>controlPages</receiver>
+   <slot>setCurrentIndex(int)</slot>
+  </connection>
+  <connection>
+   <sender>pageSelector</sender>
+   <signal>currentChanged(int)</signal>
+   <receiver>resultPages</receiver>
+   <slot>setCurrentIndex(int)</slot>
+  </connection>
+ </connections>
+</ui>
