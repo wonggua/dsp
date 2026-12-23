@@ -3,6 +3,7 @@ CONFIG += c++17 release
 CONFIG -= debug_and_release
 TEMPLATE = app
 TARGET = DigitalComm
+win32: RC_FILE = DigitalComm.rc
 win32-msvc*: QMAKE_CXXFLAGS += /utf-8
 SOURCES += main.cpp Dsp.cpp Plot.cpp Experiments.cpp Glass.cpp
 HEADERS += Dsp.h Plot.h Experiments.h TraceDelegate.h Glass.h MonoFields.h

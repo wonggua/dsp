@@ -20,7 +20,7 @@ CXXFLAGS      = -nologo -Zc:wchar_t -FS -Zc:rvalueCast -Zc:inline -Zc:strictStri
 INCPATH       = -I..\..\?? -I. -IE:\anaconda\anaconda3\Library\include\qt -IE:\anaconda\anaconda3\Library\include\qt\QtWidgets -IE:\anaconda\anaconda3\Library\include\qt\QtGui -IE:\anaconda\anaconda3\Library\include\qt\QtANGLE -IE:\anaconda\anaconda3\Library\include\qt\QtConcurrent -IE:\anaconda\anaconda3\Library\include\qt\QtCore -I. -I. -IE:\anaconda\anaconda3\Library\mkspecs\win32-msvc 
 LINKER        = link
 LFLAGS        = /NOLOGO /DYNAMICBASE /NXCOMPAT /OPT:REF /INCREMENTAL:NO /SUBSYSTEM:WINDOWS "/MANIFESTDEPENDENCY:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' publicKeyToken='6595b64144ccf1df' language='*' processorArchitecture='*'"
-LIBS          = E:\anaconda\anaconda3\Library\lib\Qt5Widgets_conda.lib E:\anaconda\anaconda3\Library\lib\Qt5Gui_conda.lib E:\anaconda\anaconda3\Library\lib\Qt5Concurrent_conda.lib E:\anaconda\anaconda3\Library\lib\Qt5Core_conda.lib  E:\anaconda\anaconda3\Library\lib\qtmain_conda.lib /LIBPATH:E:\anaconda\anaconda3\Library\lib shell32.lib 
+LIBS          = E:\anaconda\anaconda3\Library\lib\Qt5Widgets_conda.lib E:\anaconda\anaconda3\Library\lib\Qt5Gui_conda.lib E:\anaconda\anaconda3\Library\lib\Qt5Concurrent_conda.lib E:\anaconda\anaconda3\Library\lib\Qt5Core_conda.lib DigitalComm.res  E:\anaconda\anaconda3\Library\lib\qtmain_conda.lib /LIBPATH:E:\anaconda\anaconda3\Library\lib shell32.lib 
 QMAKE         = E:\anaconda\anaconda3\Library\bin\qmake.exe
 DEL_FILE      = del
 CHK_DIR_EXISTS= if not exist
@@ -41,7 +41,7 @@ IDC           = idc
 IDL           = midl
 ZIP           = zip -r -9
 DEF_FILE      = 
-RES_FILE      = 
+RES_FILE      = DigitalComm.res
 SED           = $(QMAKE) -install sed
 MOVE          = move
 
@@ -126,11 +126,14 @@ DESTDIR_TARGET = DigitalComm.exe
 first: all
 all: Makefile  DigitalComm.exe
 
-DigitalComm.exe: E:\anaconda\anaconda3\Library\lib\Qt5Widgets_conda.lib E:\anaconda\anaconda3\Library\lib\Qt5Gui_conda.lib E:\anaconda\anaconda3\Library\lib\Qt5Concurrent_conda.lib E:\anaconda\anaconda3\Library\lib\Qt5Core_conda.lib E:\anaconda\anaconda3\Library\lib\qtmain_conda.lib ui_MainWindow.h fonts\Inter-Bold.ttf fonts\Inter-LICENSE.txt fonts\Inter-Regular.ttf fonts\SourceHanSansSC-Bold.otf fonts\SourceHanSansSC-LICENSE.txt fonts\SourceHanSansSC-Regular.otf $(OBJECTS) 
+DigitalComm.exe: E:\anaconda\anaconda3\Library\lib\Qt5Widgets_conda.lib E:\anaconda\anaconda3\Library\lib\Qt5Gui_conda.lib E:\anaconda\anaconda3\Library\lib\Qt5Concurrent_conda.lib E:\anaconda\anaconda3\Library\lib\Qt5Core_conda.lib E:\anaconda\anaconda3\Library\lib\qtmain_conda.lib ui_MainWindow.h fonts\Inter-Bold.ttf fonts\Inter-LICENSE.txt fonts\Inter-Regular.ttf fonts\SourceHanSansSC-Bold.otf fonts\SourceHanSansSC-LICENSE.txt fonts\SourceHanSansSC-Regular.otf $(OBJECTS) DigitalComm.res
 	$(LINKER) $(LFLAGS) /MANIFEST:embed /OUT:$(DESTDIR_TARGET) @<<
 main.obj Dsp.obj Plot.obj Experiments.obj Glass.obj
 $(LIBS)
 <<
+
+DigitalComm.res: ..\DigitalComm.rc
+	rc /NOLOGO $(DEFINES) -fo DigitalComm.res ..\DigitalComm.rc
 
 Makefile: ..\DigitalComm.pro E:\anaconda\anaconda3\Library\mkspecs\win32-msvc\qmake.conf E:\anaconda\anaconda3\Library\mkspecs\features\spec_pre.prf \
 		E:\anaconda\anaconda3\Library\mkspecs\common\angle.conf \
@@ -569,6 +572,7 @@ dist:
 
 clean: compiler_clean 
 	-$(DEL_FILE) main.obj Dsp.obj Plot.obj Experiments.obj Glass.obj
+	-$(DEL_FILE) DigitalComm.res
 
 distclean: clean 
 	-$(DEL_FILE) .qmake.stash
